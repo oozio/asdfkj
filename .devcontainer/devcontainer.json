@@ -1,0 +1,12 @@
+{
+  "name": "Coder K8s Test",
+  "dockerComposeFile": ["../docker-compose.yml", "docker-compose.dev.yml"],
+  "service": "devcontainer",
+  "mounts": [
+    "source=test-claude-config-${devcontainerId},target=/home/node/.claude,type=volume",
+    "source=test-claude-bashhistory-${devcontainerId},target=/commandhistory,type=volume"
+  ],
+  "workspaceFolder": "/workspace",
+  "remoteUser": "node",
+  "postAttachCommand": "echo 'devcontainer ready'"
+}

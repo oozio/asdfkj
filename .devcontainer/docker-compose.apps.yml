@@ -1,0 +1,21 @@
+# App service — start from inside the devcontainer with:
+#   docker compose -f docker-compose.yml -f docker-compose.apps.yml up app
+
+services:
+  app:
+    build:
+      context: ../app
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql://testuser@postgres:5432/testdb
+      PORT: "3000"
+    ports:
+      - 3000:3000
+    depends_on:
+      - postgres
+    networks:
+      - test-net
+
+networks:
+  test-net:
+    external: true

@@ -1,0 +1,12 @@
+services:
+  devcontainer:
+    build:
+      context: .devcontainer
+      dockerfile: Dockerfile
+    volumes:
+      - .:/workspace:delegated
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+    command: sleep infinity
+    networks:
+      - test-net
